@@ -38,8 +38,11 @@ og_description: ""
 
 Rules:
 
-- `title`: human title for WordPress.
-- `seo_title`: strong search title, ideally under 60 characters.
+- `title`: human title for WordPress. It must be memorable and editorial, not a
+  generic rewrite of the source title.
+- `seo_title`: strong search title, ideally under 60 characters. It may be more
+  direct than the editorial title, but it should still expose the article's
+  tension.
 - `slug`: lowercase, hyphenated, no dates unless needed for news clarity.
 - `excerpt`: editorial preview, 35 to 60 words.
 - `meta_description`: 140 to 160 characters when possible.
@@ -83,7 +86,12 @@ Avoid:
 - Generic glowing circuit boards.
 - Overused robot hands.
 - Fake dashboards with unreadable UI.
+- Generic financial district cliches when a more symbolic image is stronger.
 - Text inside the image unless explicitly requested.
+
+For AI finance, credit, or infrastructure topics, prefer symbolic visual
+metaphors. Example: a data center resting on a foundation of bonds, power
+contracts, lease agreements, and credit documents.
 
 Format:
 

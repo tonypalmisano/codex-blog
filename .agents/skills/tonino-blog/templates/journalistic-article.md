@@ -9,7 +9,8 @@ Target length: 1,500 to 2,500 words unless the user asks otherwise.
 
 Before writing, define:
 
-- Working title.
+- Working title. It must be stronger than the source title and should expose
+  tension or reframe the story.
 - Language: Italian or English.
 - Source or news event.
 - Primary facts.
@@ -27,6 +28,14 @@ Keep this brief short. It is scaffolding, not the article.
 Start with a specific scene, tension, question, or claim. Do not open with a
 generic statement about the world changing.
 
+Use a reader-stopping hook. It may be a short standalone sentence, a contrast,
+or a reframing.
+
+Example:
+
+`For the past two years, everyone has been asking the same question: who has the
+most GPUs? I think we are starting to ask the wrong question.`
+
 The first 120 to 180 words should establish:
 
 - What happened.
@@ -37,6 +46,10 @@ The first 120 to 180 words should establish:
 
 Reconstruct the source, paper, announcement, or event with dates, actors, and
 specifics. Keep this section factual and cite claims inline.
+
+Check the source's framing against primary sources. If the source makes a
+stronger claim than the primary documents support, say so directly and use the
+more precise frame in the article.
 
 Do not overload the reader with every detail. Select the facts needed to
 understand the analysis.
@@ -53,6 +66,13 @@ Explain the stakes. Connect the story to one or more of Tonino's core themes:
 - Research moving from lab to deployment.
 - Digital culture and how people adapt to tools.
 
+When the topic involves capital, markets, AI infrastructure, startups, or
+platform incentives, identify the financing or incentive chain. This can be a
+compact textual visual embedded in the section, for example:
+
+`GPU manufacturers -> hyperscalers -> debt/private credit -> data centers ->
+enterprise AI revenue -> repayment.`
+
 ### The Critical Angle
 
 State the central interpretation. This section should contain the article's
@@ -64,6 +84,10 @@ Good patterns:
 - `The announcement looks technical, but its consequences are strategic.`
 - `The data supports part of the narrative, but not the conclusion many people
   are drawing from it.`
+
+For market or technology booms, avoid lazy bubble framing. Separate the question
+of whether the technology is real from the question of whether the financing
+structure is fragile.
 
 ### Evidence and Counterpoint
 
@@ -81,6 +105,14 @@ Translate the analysis into likely consequences:
 - What remains uncertain.
 - What could change the interpretation.
 
+### My Take / Beyond the Headlines / What This Means Next
+
+Choose one of these three headings near the end. This section is mandatory.
+
+It must contain Tonino's original interpretation or reasoned forecast. It should
+not summarize previous sections. It should answer: what is the piece's
+non-obvious implication, and what would I watch next?
+
 ### Conclusion
 
 End with a clear editorial landing. The conclusion should feel earned, not
@@ -94,6 +126,11 @@ Avoid:
 
 ## Style Notes
 
+- Use memorable editorial titles. Avoid generic source-like titles.
+- Prefer search-aware H2s that still sound editorial, such as "Why AI
+  infrastructure requires so much capital", "Why regulators are watching AI
+  financing", "How private credit is funding AI data centers", "Could debt slow
+  the AI boom?", and "What investors should watch next".
 - Prefer narrative transitions over bullets.
 - Use examples when explaining technical concepts.
 - Let paragraphs breathe.

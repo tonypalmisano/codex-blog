@@ -42,6 +42,27 @@ Address the reader directly only when it improves clarity.
 - Use short paragraphs.
 - Let important sentences stand alone when useful.
 - Prefer section headings that sound editorial, not templated.
+- Open with a line that makes the reader stop. Contrast, reversal, and
+  reframing are preferred over generic context.
+
+Example pattern:
+
+`For the past two years, everyone has been asking the same question: who has the
+most GPUs? I think we are starting to ask the wrong question.`
+
+## Titles and Headings
+
+Titles should be sharper and more memorable than the source material. Avoid
+safe, generic titles that merely describe the article.
+
+Prefer titles that expose tension:
+
+- `The AI Boom Has a New Problem: Money`
+- `The Hidden Financial Risk Behind the AI Boom`
+- `AI Doesn't Need More GPUs. It Needs More Capital.`
+
+H2 headings should balance search intent and editorial voice. Use concrete
+phrases readers might search for, but keep the headings human.
 
 ## Lexical Rules
 
@@ -73,9 +94,12 @@ Prefer:
 
 - narrative openings;
 - factual reconstruction;
+- compact mental models when a financing or incentive chain matters;
 - critical analysis;
 - counterpoint;
 - implications;
+- a near-end section called `My Take`, `Beyond the Headlines`, or `What This
+  Means Next`;
 - concise conclusion.
 
 Avoid:
@@ -84,6 +108,19 @@ Avoid:
 - formulaic "key takeaways" blocks unless the user asks;
 - numbered listicles as default structure;
 - generic FAQ sections unless useful for SEO or reader clarity.
+- lazy bubble framing when the real point is a fragile financing structure
+  around a real technology.
+
+## Market and Technology Booms
+
+When discussing booms, keep two ideas separate:
+
+1. The technology can be real.
+2. The financing structure can still be fragile.
+
+Use this distinction explicitly when relevant. If the source framing is stronger
+than the primary-source language, correct the frame in the article rather than
+repeating it.
 
 ## Citation Voice
 

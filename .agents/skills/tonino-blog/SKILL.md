@@ -66,6 +66,11 @@ Separate claims into:
 Do not publish unsupported statistics, quotes, product claims, financial claims,
 medical claims, legal claims, or allegations. Either verify, qualify, or remove.
 
+Check source framing against primary-source language. If the source uses a
+strong frame such as "regulators want to shut off the tap" but primary sources
+only discuss resilience, transparency, concentration risk, or non-bank finance,
+explicitly soften or correct that framing in the article.
+
 ### 3. Critical Angle
 
 Find the article's point of view before writing. The angle should be:
@@ -87,11 +92,29 @@ Use `templates/journalistic-article.md`.
 
 Write in a journalistic, narrative, engaging style:
 
+- Use a stronger, more memorable editorial title than the source title. Expose
+  tension. Good patterns include "The AI Boom Has a New Problem: Money", "The
+  Hidden Financial Risk Behind the AI Boom", and "AI Doesn't Need More GPUs. It
+  Needs More Capital."
+- Open with a reader-stopping hook: a short standalone sentence, contrast, or
+  reframing. Example: "For the past two years, everyone has been asking the same
+  question: who has the most GPUs? I think we are starting to ask the wrong
+  question."
 - Prefer scenes, context, chronology, and argument over bullet-heavy summaries.
 - Use short paragraphs for readability.
 - Include inline citations near the claims they support.
 - Use first person only when it adds lived perspective or editorial clarity.
 - Avoid generic AI phrasing, inflated certainty, and empty transitions.
+- When relevant, identify the financing or incentive chain behind the story. For
+  AI infrastructure and financial articles, include a compact mental model such
+  as: `GPU manufacturers -> hyperscalers -> debt/private credit -> data centers
+  -> enterprise AI revenue -> repayment`.
+- When discussing market or technology booms, clearly distinguish between the
+  technology being real and the financing structure being fragile. Do not use
+  lazy bubble framing unless the evidence supports it.
+- Include one recurring editorial section near the end: `My Take`, `Beyond the
+  Headlines`, or `What This Means Next`. This section must contain Tonino's
+  original interpretation or reasoned forecast, not a summary.
 - Do not add any third-party promotional or community footer.
 
 ### 5. SEO Optimization
@@ -109,6 +132,11 @@ Produce:
 - Open Graph and social description.
 
 Keep SEO natural. Do not distort the article to repeat keywords.
+
+Generate H2s that are search-aware but still editorial. Prefer headings like:
+"Why AI infrastructure requires so much capital", "Why regulators are watching
+AI financing", "How private credit is funding AI data centers", "Could debt
+slow the AI boom?", and "What investors should watch next".
 
 ### 6. WordPress-Ready Package
 
