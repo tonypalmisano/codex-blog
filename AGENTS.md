@@ -103,7 +103,7 @@ Codex-blog/
 |---------|---------|
 | `/blog write` | Write new articles optimized for rankings + AI citations |
 | `/blog rewrite` | Optimize existing posts with sourced statistics |
-| `/blog analyze` | 5-category 100-point scoring with AI detection |
+| `/blog analyze` | 5-category 100-point scoring with evidence and style diagnostics, not authorship detection |
 | `/blog brief` | Detailed content briefs with competitive analysis |
 | `/blog outline` | SERP-informed outlines with heading hierarchy |
 | `/blog calendar` | Editorial calendars with topic clusters |
