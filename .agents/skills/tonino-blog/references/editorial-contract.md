@@ -1,7 +1,7 @@
 # Editorial Contract
 
-This contract defines the editorial standard for toninopalmisano.com articles
-created with the `tonino-blog` skill.
+This contract defines the editorial standard for ToninoPalmisano.com. It applies
+to the whole newsroom pipeline, not only the final article.
 
 ## Editorial Position
 
@@ -54,6 +54,19 @@ Do not use:
   "revolutionary", "seamless", "unlock the power", or "it is important to note".
 - A promotional footer for any third-party project, brand, or external
   community.
+
+## Pipeline Editorial Shape
+
+The pipeline must move from discovery to thinking before writing:
+
+1. Discover the actual news.
+2. Research primary sources.
+3. Verify claims.
+4. Analyze incentives, assumptions, and implications.
+5. Plan SEO and structure.
+6. Write the article.
+7. Review and rewrite weak sections.
+8. Package for WordPress and social distribution.
 
 ## Article Shape
 

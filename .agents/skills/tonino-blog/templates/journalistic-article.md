@@ -1,9 +1,22 @@
 # Template: Journalistic Long-Form Article
 
-Use this template for toninopalmisano.com articles based on a source, news item,
-paper, report, product announcement, market event, or cultural signal.
+Use this template only at Stage 6: Article Writing. The article must be based
+on upstream newsroom artifacts, not directly on the original source.
 
 Target length: 1,500 to 2,500 words unless the user asks otherwise.
+
+## Required Inputs
+
+Load these artifacts before writing:
+
+- `news-discovery.md`
+- `research.md`
+- `fact-check-report.md`
+- `editorial-analysis.md`
+- `seo-plan.md`
+
+Do not write from the raw source alone. If any upstream artifact is missing,
+create or request it before drafting.
 
 ## Pre-Draft Brief
 
@@ -12,12 +25,12 @@ Before writing, define:
 - Working title. It must be stronger than the source title and should expose
   tension or reframe the story.
 - Language: Italian or English.
-- Source or news event.
-- Primary facts.
-- Verification status.
-- Critical angle.
-- Target reader.
-- Focus keyphrase.
+- Primary facts from `fact-check-report.md`.
+- Verification status from `fact-check-report.md`.
+- Critical angle from `editorial-analysis.md`.
+- Target reader from `seo-plan.md`.
+- Focus keyphrase from `seo-plan.md`.
+- Planned H2 hierarchy from `seo-plan.md`.
 
 Keep this brief short. It is scaffolding, not the article.
 
@@ -140,6 +153,5 @@ Avoid:
 
 ## WordPress Package
 
-After the article, produce the WordPress fields, hero image prompt, social posts,
-source list, and editorial notes according to
-`references/wordpress-output-contract.md`.
+Do not create the WordPress package inside this stage. Emit only `article.md`.
+Stage 8 handles WordPress packaging.

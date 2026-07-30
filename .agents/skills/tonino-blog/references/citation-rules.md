@@ -43,6 +43,15 @@ Avoid relying on:
 - Affiliate pages.
 - Anonymous claims without corroboration.
 
+## Pipeline Use
+
+These rules apply across Research, Fact Check, Article Writing, Editorial
+Review, WordPress Package, and Final Quality Gate.
+
+Research collects the source base. Fact Check verifies claims. Article Writing
+uses only claims that survived Fact Check or clearly labels interpretation and
+speculation.
+
 ## Fact-Check Procedure
 
 Before drafting:

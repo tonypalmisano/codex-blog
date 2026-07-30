@@ -1,18 +1,28 @@
 # WordPress Output Contract
 
-Every completed article must be ready for manual publishing in WordPress on
-toninopalmisano.com.
+WordPress Package is Stage 8. It converts the reviewed article into a manual
+publishing package for ToninoPalmisano.com.
+
+## Inputs
+
+- revised `article.md`
+- `seo-plan.md`
+- `editorial-review.md`
+- `research.md`
+- `fact-check-report.md`
 
 ## Output Order
 
-Return the final package in this order:
+Produce `wordpress-package.md` in this order:
 
 1. WordPress fields.
-2. Article body.
+2. Article file reference.
 3. Hero image prompt.
-4. Social posts.
-5. Source list.
-6. Editorial notes, if needed.
+4. Featured image metadata.
+5. FAQ.
+6. Schema suggestions.
+7. Source list.
+8. Editorial notes, if needed.
 
 ## WordPress Fields
 
@@ -54,7 +64,8 @@ Rules:
 
 ## Article Body
 
-Return the body in Markdown.
+Reference the reviewed `article.md`. Do not rewrite the article unless the
+editorial review requires a packaging correction.
 
 Requirements:
 
@@ -98,36 +109,30 @@ Format:
 ```markdown
 **Hero image prompt:** [prompt]
 **Alt text:** [one concise descriptive sentence]
+**Caption:** [publication-ready caption]
+**Description:** [WordPress media-library description]
 ```
 
-## Social Posts
+## FAQ
 
-Provide platform-specific copy:
+Include 3 to 5 FAQ entries only when they genuinely help readers or search
+visibility. Answers must be factual, concise, and source-grounded. Do not invent
+questions only to add schema.
 
-### LinkedIn
+## Schema Suggestions
 
-- 900 to 1,500 characters.
-- Personal, reflective, professional.
-- No external link in the body unless user asks.
-- End with a question or discussion prompt.
+Suggest appropriate schema types, for example:
 
-### X
+- `Article`
+- `NewsArticle`
+- `TechArticle`
+- `FAQPage`
+- `Person`
+- `Organization`
 
-- One standalone post under 280 characters.
-- Optional thread of 4 to 7 posts only when the article has enough substance.
-- Sharp but not clickbait.
+Explain why each suggested schema type fits.
 
-### Facebook
-
-- 500 to 900 characters.
-- More conversational and accessible.
-- Can include one clear link placeholder.
-
-### Threads
-
-- 300 to 600 characters.
-- Direct, personal, and discussion-oriented.
-- Avoid hashtag stuffing.
+Social posts are not part of Stage 8. Stage 9 produces `social-package.md`.
 
 ## Editorial Notes
 
@@ -138,3 +143,43 @@ Include notes only when useful:
 - Translation choices.
 - Suggested internal links.
 - Suggested update date for time-sensitive articles.
+
+## Output: `wordpress-package.md`
+
+Use this structure:
+
+```markdown
+# WordPress Package
+
+## WordPress Fields
+[YAML block.]
+
+## Article File
+`article.md`
+
+## Hero Image
+**Hero image prompt:**
+**Alt text:**
+**Caption:**
+**Description:**
+
+## FAQ
+[3 to 5 entries, or "Not recommended" with reason.]
+
+## Schema Suggestions
+| Schema | Why it fits |
+|---|---|
+
+## Source List
+| Source | Link | Used for |
+|---|---|---|
+
+## Editorial Notes
+[Only if needed.]
+
+## Next-stage handoff
+- Strongest verified fact:
+- Key uncertainty:
+- Editorial risk:
+- Recommended next step:
+```
