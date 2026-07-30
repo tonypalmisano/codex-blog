@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 import re
+import stat
 import sys
 import tempfile
 import urllib.error
@@ -38,6 +39,8 @@ quality_gate = _load_sibling("codex_blog_wordpress_quality_gate", "quality_gate.
 
 HTTP_TIMEOUT = 20
 MAX_RESPONSE_BYTES = 5 * 1024 * 1024
+MAX_LOCAL_JSON_BYTES = 1024 * 1024
+MAX_ARTICLE_BYTES = 10 * 1024 * 1024
 ALLOWED_TAGS = {
     "p", "br", "h1", "h2", "h3", "h4", "strong", "em", "blockquote",
     "ul", "ol", "li", "a", "code", "pre", "figure", "figcaption", "table",
@@ -70,6 +73,8 @@ class WordPressConfig:
             raise WordPressError("WordPress base URL must use HTTPS")
         if not parsed.hostname or parsed.username or parsed.password:
             raise WordPressError("WordPress base URL must contain a valid host and no credentials")
+        if parsed.query or parsed.fragment:
+            raise WordPressError("WordPress base URL must not contain a query or fragment")
         if not username or not app_password:
             raise WordPressError("WordPress username and application password are required")
         self.base_url = base_url.rstrip("/")
@@ -228,10 +233,28 @@ def _atomic_json(path: Path, value: Any) -> None:
         raise
 
 
+def read_local_text(path: Path, *, max_bytes: int) -> str:
+    """Read a bounded regular UTF-8 file without following a symlink."""
+    if path.is_symlink():
+        raise WordPressError(f"local file must not be a symlink: {path.name}")
+    try:
+        info = path.stat()
+    except OSError as exc:
+        raise WordPressError(f"unable to read local file {path.name}: {exc}") from exc
+    if not stat.S_ISREG(info.st_mode):
+        raise WordPressError(f"local file must be regular: {path.name}")
+    if info.st_size > max_bytes:
+        raise WordPressError(f"local file exceeds size limit: {path.name}")
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise WordPressError(f"unable to read local file {path.name}: {exc}") from exc
+
+
 def _json_file(path: Path) -> dict[str, Any]:
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        value = json.loads(read_local_text(path, max_bytes=MAX_LOCAL_JSON_BYTES))
+    except (WordPressError, json.JSONDecodeError) as exc:
         raise WordPressError(f"invalid {path.name}: {exc}") from exc
     if not isinstance(value, dict):
         raise WordPressError(f"{path.name} must contain an object")
@@ -384,7 +407,9 @@ class WordPressClient:
         category_ids = self._resolve_terms("categories", list(metadata["categories"]))
         tag_ids = self._resolve_terms("tags", list(metadata["tags"]))
         media_id = self._upload_hero(story)
-        content = markdown_to_safe_html((story / "article.md").read_text(encoding="utf-8"))
+        content = markdown_to_safe_html(
+            read_local_text(story / "article.md", max_bytes=MAX_ARTICLE_BYTES)
+        )
         aioseo = {
             "title": metadata.get("seo_title") or metadata["title"],
             "description": metadata["meta_description"],

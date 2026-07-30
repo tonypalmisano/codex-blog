@@ -8,6 +8,7 @@ import base64
 import io
 import json
 import os
+import re
 import struct
 import sys
 import tempfile
@@ -18,6 +19,7 @@ from typing import Any
 WIDTH = 1200
 HEIGHT = 630
 MAX_IMAGE_BYTES = 15 * 1024 * 1024
+MAX_METADATA_BYTES = 64 * 1024
 REQUIRED_METADATA = ("file", "prompt", "alt_text", "caption", "description", "source")
 GENERATED_SOURCES = {"codex", "gemini", "generated"}
 
@@ -74,6 +76,10 @@ def validate_hero(story_dir: str | Path) -> dict[str, Any]:
     metadata_path = story / "hero.json"
     errors: list[str] = []
     try:
+        if metadata_path.is_symlink():
+            raise OSError("hero.json must not be a symlink")
+        if metadata_path.stat().st_size > MAX_METADATA_BYTES:
+            raise OSError("hero.json exceeds size limit")
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         return {"valid": False, "errors": [f"invalid hero.json: {exc}"]}
@@ -83,6 +89,8 @@ def validate_hero(story_dir: str | Path) -> dict[str, Any]:
     if str(metadata.get("source", "")).lower() not in GENERATED_SOURCES:
         errors.append("hero source must be generated; stock imagery is not allowed")
     filename = str(metadata.get("file", ""))
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.(?:png|jpe?g)", filename, re.IGNORECASE):
+        errors.append("hero filename contains unsafe characters or an unsupported extension")
     image_path = story / filename
     try:
         resolved = image_path.resolve(strict=True)
@@ -169,4 +177,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-

@@ -178,3 +178,15 @@ def test_gate_rejects_missing_or_invalid_hero(tmp_path: Path, gate) -> None:
     assert result["passed"] is False
     assert result["checks"]["hero"]["passed"] is False
 
+
+def test_gate_rejects_unsafe_hero_filename(tmp_path: Path, gate) -> None:
+    story = _valid_story(tmp_path)
+    unsafe = story / "hero\nheader.png"
+    (story / "hero.png").replace(unsafe)
+    metadata = json.loads((story / "hero.json").read_text(encoding="utf-8"))
+    metadata["file"] = unsafe.name
+    (story / "hero.json").write_text(json.dumps(metadata), encoding="utf-8")
+
+    result = gate.run_gate(story)
+    assert result["passed"] is False
+    assert "filename" in result["checks"]["hero"]["detail"]

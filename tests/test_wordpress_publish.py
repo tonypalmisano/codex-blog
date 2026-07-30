@@ -98,6 +98,8 @@ def test_config_requires_https_and_complete_credentials(wp) -> None:
         wp.WordPressConfig("http://example.com", "editor", "secret")
     with pytest.raises(wp.WordPressError, match="required"):
         wp.WordPressConfig("https://example.com", "", "secret")
+    with pytest.raises(wp.WordPressError, match="query or fragment"):
+        wp.WordPressConfig("https://example.com?redirect=https://evil.example", "editor", "secret")
 
 
 def test_markdown_conversion_sanitizes_active_content(wp) -> None:
@@ -136,6 +138,20 @@ def test_error_redaction_removes_credentials(wp) -> None:
     assert "editor-user" not in redacted
     assert "top secret" not in redacted
     assert "[redacted]" in redacted
+
+
+def test_local_payloads_and_article_must_be_bounded_regular_files(tmp_path: Path, wp) -> None:
+    outside = tmp_path / "outside.md"
+    outside.write_text("outside", encoding="utf-8")
+    article = tmp_path / "article.md"
+    article.symlink_to(outside)
+    with pytest.raises(wp.WordPressError, match="symlink"):
+        wp.read_local_text(article, max_bytes=100)
+
+    payload = tmp_path / "payload.json"
+    payload.write_text('{"value":"' + ("x" * 100) + '"}', encoding="utf-8")
+    with pytest.raises(wp.WordPressError, match="size limit"):
+        wp.read_local_text(payload, max_bytes=20)
 
 
 def test_new_post_is_verified_as_draft_before_publish(tmp_path: Path, wp) -> None:
