@@ -32,6 +32,10 @@ matching template only when that stage begins. Load
 `references/citation-rules.md` and `references/editorial-contract.md` for all
 research, writing, and review stages.
 
+Before publishing, load `references/wordpress-publishing.md`, run the final
+quality gate, and use `scripts/wordpress_publish.py`. The first authenticated
+production smoke test must pass `--force-draft`.
+
 ## Capability Mapping
 
 - Use web research to discover and inspect sources, prioritizing primary and
@@ -72,4 +76,3 @@ the final gate again. After three failed correction cycles, block the story.
 Generic runs never publish by default. A private profile may enable publishing
 only after every stage and the final gate pass. Generated output must never
 contain third-party promotional footers.
-
