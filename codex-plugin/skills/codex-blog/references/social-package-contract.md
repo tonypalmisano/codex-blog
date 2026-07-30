@@ -3,6 +3,9 @@
 Social Package adapts the final article to each platform. It must not copy and
 paste the same text across channels.
 
+Emit both `social-package.md` and `social-payload.json`. The JSON object must
+contain non-empty, distinct `linkedin`, `x`, `threads`, and `facebook` values.
+
 ## Inputs
 
 - revised `article.md`

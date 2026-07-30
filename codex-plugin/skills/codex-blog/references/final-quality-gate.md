@@ -2,6 +2,9 @@
 
 The pipeline is not complete until this gate passes.
 
+Run `scripts/quality_gate.py <story-dir>`. Its `final-quality-report.md` is the
+blocking record. Publishing is forbidden unless every machine check passes.
+
 ## Inputs
 
 - `news-discovery.md`

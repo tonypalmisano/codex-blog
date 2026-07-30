@@ -24,6 +24,10 @@ Produce `wordpress-package.md` in this order:
 7. Source list.
 8. Editorial notes, if needed.
 
+Also emit `wordpress-payload.json` with the same metadata as structured data.
+The publisher consumes the JSON payload; the Markdown package remains the
+editorial record.
+
 ## WordPress Fields
 
 Provide:

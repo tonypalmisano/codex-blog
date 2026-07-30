@@ -20,6 +20,10 @@ source
   -> final-quality-report.md
 ```
 
+Each story also contains machine-readable companions used by validation and
+publishing: `pipeline.json`, `wordpress-payload.json`, `social-payload.json`,
+and `hero.json`. These files do not replace the human-readable stage artifacts.
+
 ## Operating Rules
 
 Never collapse multiple stages into one prompt when the user requests a full
@@ -31,6 +35,10 @@ frame only as a media framing, not as fact.
 
 The pipeline is allowed to stop. If research fails to verify the core claim,
 the correct output is a blocked fact-check report, not a polished article.
+
+Use `scripts/editorial_pipeline.py` for state transitions and
+`scripts/quality_gate.py` for the final blocking gate. A failed stage may be
+corrected at most three times before the story remains `blocked`.
 
 ## Stage Handoff
 
