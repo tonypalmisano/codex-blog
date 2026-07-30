@@ -1,0 +1,14 @@
+[profile]
+name = "tonino-blog"
+engine = "codex-blog"
+site_url = "https://toninopalmisano.com"
+author = "Tonino Palmisano"
+default_language = "auto"
+output_root = "editorial"
+minimum_article_words = 1500
+review_mode = "self"
+auto_publish = true
+require_generated_hero = true
+allow_stock_hero = false
+wordpress_env_prefix = "TONINO_WP"
+

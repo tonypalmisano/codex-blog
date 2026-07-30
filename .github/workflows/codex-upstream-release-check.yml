@@ -1,0 +1,59 @@
+name: Codex upstream release check
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch upstream tags
+        run: |
+          git remote add upstream https://github.com/AgriciDaniel/claude-blog.git
+          git fetch upstream --tags --force
+      - name: Build release report
+        run: python3 codex-plugin/tools/check_upstream_release.py > upstream-report.json
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-upstream-release-report
+          path: upstream-report.json
+      - name: Report available release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          report = json.load(open("upstream-report.json", encoding="utf-8"))
+          if not report["update_available"]:
+              raise SystemExit(0)
+          title = f"Upstream Claude Blog {report['latest_tag']} is available"
+          overlaps = report["overlapping_files"]
+          body = (
+              f"Integrated: `{report['integrated_tag']}`\n\n"
+              f"Latest: `{report['latest_tag']}`\n\n"
+              f"Overlap risk: `{report['risk']}`\n\n"
+              + ("Overlapping files:\n" + "\n".join(f"- `{path}`" for path in overlaps) if overlaps else "No exact path overlaps detected.")
+              + "\n\nSee the workflow artifact for the complete JSON report. No merge was attempted."
+          )
+          existing = subprocess.run(
+              ["gh", "issue", "list", "--state", "open", "--search", title, "--json", "number", "--jq", ".[0].number"],
+              check=True,
+              capture_output=True,
+              text=True,
+          ).stdout.strip()
+          command = ["gh", "issue", "edit", existing, "--body", body] if existing else ["gh", "issue", "create", "--title", title, "--body", body]
+          subprocess.run(command, check=True)
+          PY
