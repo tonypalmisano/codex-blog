@@ -16,8 +16,18 @@ from urllib.parse import urlparse
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
-import hero  # noqa: E402
+
+
+def _load_hero_module():
+    spec = importlib.util.spec_from_file_location("codex_blog_hero", SCRIPT_DIR / "hero.py")
+    if not spec or not spec.loader:
+        raise RuntimeError("unable to load Codex Blog hero validator")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+hero = _load_hero_module()
 
 
 REQUIRED_ARTIFACTS = (

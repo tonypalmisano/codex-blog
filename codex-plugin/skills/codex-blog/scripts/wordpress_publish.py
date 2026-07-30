@@ -7,6 +7,7 @@ import argparse
 import base64
 import html
 from html.parser import HTMLParser
+import importlib.util
 import json
 import os
 import re
@@ -20,9 +21,19 @@ from typing import Any, Callable
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
-import hero  # noqa: E402
-import quality_gate  # noqa: E402
+
+
+def _load_sibling(module_name: str, filename: str):
+    spec = importlib.util.spec_from_file_location(module_name, SCRIPT_DIR / filename)
+    if not spec or not spec.loader:
+        raise RuntimeError(f"unable to load {filename}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+hero = _load_sibling("codex_blog_wordpress_hero", "hero.py")
+quality_gate = _load_sibling("codex_blog_wordpress_quality_gate", "quality_gate.py")
 
 
 HTTP_TIMEOUT = 20
