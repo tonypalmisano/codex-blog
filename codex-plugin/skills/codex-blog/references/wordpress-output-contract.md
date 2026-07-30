@@ -1,7 +1,7 @@
 # WordPress Output Contract
 
 WordPress Package is Stage 8. It converts the reviewed article into a manual
-publishing package for ToninoPalmisano.com.
+publishing package for the configured WordPress site.
 
 ## Inputs
 
@@ -40,7 +40,7 @@ categories: []
 tags: []
 canonical_url: ""
 language: "it|en"
-author: "Tonino Palmisano"
+author: "[Configured author]"
 featured_image_alt: ""
 og_title: ""
 og_description: ""
@@ -59,7 +59,7 @@ Rules:
 - `focus_keyphrase`: one primary query or concept.
 - `categories`: broad WordPress categories.
 - `tags`: specific entities, technologies, people, companies, concepts.
-- `canonical_url`: use `https://www.toninopalmisano.com/` as base unless the
+- `canonical_url`: use the configured site URL as base unless the
   user gives another permalink structure.
 
 ## Article Body

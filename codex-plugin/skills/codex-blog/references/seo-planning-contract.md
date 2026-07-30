@@ -75,7 +75,7 @@ Use this structure:
 3. [H2]
 
 ## Internal-Link Opportunities
-[Suggested existing or future ToninoPalmisano.com links.]
+[Suggested existing or future internal links for the target publication.]
 
 ## Schema Opportunities
 [Article, FAQ, HowTo, TechArticle, NewsArticle, etc. when relevant.]

@@ -14,7 +14,7 @@ categories: []
 tags: []
 canonical_url: ""
 language: "it|en"
-author: "Tonino Palmisano"
+author: "[Configured author]"
 featured_image_alt: ""
 og_title: ""
 og_description: ""

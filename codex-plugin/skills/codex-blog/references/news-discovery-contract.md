@@ -27,7 +27,7 @@ Identify:
 - who is involved;
 - when it happened;
 - what changed compared with the prior state;
-- why a reader of ToninoPalmisano.com should care;
+- why the target publication's reader should care;
 - whether the source appears primary, secondary, opinion, marketing, or rumor;
 - confidence level.
 

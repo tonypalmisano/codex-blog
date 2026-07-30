@@ -69,7 +69,7 @@ understand the analysis.
 
 ### Why It Matters
 
-Explain the stakes. Connect the story to one or more of Tonino's core themes:
+Explain the stakes. Connect the story to one or more of the publication's core themes:
 
 - AI as infrastructure and culture.
 - Technology as power distribution.
@@ -122,7 +122,7 @@ Translate the analysis into likely consequences:
 
 Choose one of these three headings near the end. This section is mandatory.
 
-It must contain Tonino's original interpretation or reasoned forecast. It should
+It must contain the author's original interpretation or reasoned forecast. It should
 not summarize previous sections. It should answer: what is the piece's
 non-obvious implication, and what would I watch next?
 
@@ -149,7 +149,7 @@ Avoid:
 - Let paragraphs breathe.
 - Use quotes sparingly.
 - Make source-backed claims easy to verify.
-- Keep Tonino's voice present through judgment, framing, and curiosity.
+- Keep the author's voice present through judgment, framing, and curiosity.
 
 ## WordPress Package
 

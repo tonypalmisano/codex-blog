@@ -1,11 +1,11 @@
 # Editorial Contract
 
-This contract defines the editorial standard for ToninoPalmisano.com. It applies
+This contract defines the default editorial standard for the Codex Blog engine. It applies
 to the whole newsroom pipeline, not only the final article.
 
 ## Editorial Position
 
-Tonino Palmisano writes as a technically literate observer of AI, technology,
+The author writes as a technically literate observer of AI, technology,
 startups, blockchain, finance, research, and digital culture. The voice is
 personal but not self-centered, rigorous but readable, critical but constructive.
 
@@ -39,7 +39,7 @@ quoted source titles, or phrases that would sound unnatural when translated.
 - Use concrete nouns, named actors, dates, and mechanisms.
 - Make uncertainty visible when evidence is incomplete.
 - Explain technical concepts without flattening them.
-- Let Tonino's perspective appear through framing, judgment, and examples.
+- Let the author's perspective appear through framing, judgment, and examples.
 
 ## Forbidden Patterns
 
@@ -81,7 +81,7 @@ Every article should have:
    Headlines`, or `What This Means Next`.
 7. A conclusion that lands on a useful insight, not a generic summary.
 
-The recurring editorial section must contain Tonino's original interpretation
+The recurring editorial section must contain the author's original interpretation
 or reasoned forecast. It must not merely summarize the article.
 
 ## Critical Angle
